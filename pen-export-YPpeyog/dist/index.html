@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>CodePen - A Pen by hussan</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Dad's Garage | Car Valuation & Sell/Scrap Inquiry</title>
+  <!-- Google Fonts & simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f2f4f8;
+      color: #1e2a3e;
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* header / hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1e3c2c, #2b5e3b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: #d1dbe8;
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1e3c2c;
+      margin-top: 0.6rem;
+    }
+
+    .hero p {
+      margin-top: 0.8rem;
+      color: #2c3e4e;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* two column layout: form + info */
+    .grid-2 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .form-card {
+      flex: 2;
+      min-width: 280px;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      padding: 1.8rem;
+      transition: all 0.2s ease;
+    }
+
+    .info-card {
+      flex: 1.2;
+      background: #eef2f7;
+      border-radius: 32px;
+      padding: 1.8rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+    }
+
+    @media (max-width: 780px) {
+      .grid-2 {
+        flex-direction: column;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      border-left: 5px solid #2b5e3b;
+      padding-left: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: #1e2a3e;
+    }
+
+    label .required {
+      color: #c0392b;
+      margin-left: 3px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1px solid #cfdee9;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      transition: 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #2b5e3b;
+      box-shadow: 0 0 0 3px rgba(43, 94, 59, 0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .radio-group input {
+      width: auto;
+      margin-right: 0.2rem;
+      transform: scale(1.05);
+    }
+
+    button {
+      background: #1e3c2c;
+      color: white;
+      border: none;
+      padding: 1rem 1.8rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s;
+      margin-top: 0.8rem;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    button:hover {
+      background: #0f2a1d;
+      transform: scale(0.98);
+    }
+
+    .success-msg, .error-msg {
+      margin-top: 1rem;
+      padding: 0.9rem;
+      border-radius: 28px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .success-msg {
+      background: #e0f2e9;
+      color: #146b3a;
+      border-left: 5px solid #2b5e3b;
+    }
+
+    .error-msg {
+      background: #fee9e6;
+      color: #b13b2d;
+      border-left: 5px solid #c0392b;
+    }
+
+    .info-card ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .info-card li {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+
+    .info-card li span:first-child {
+      font-weight: 700;
+      min-width: 32px;
+      font-size: 1.2rem;
+    }
+
+    .info-card p {
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+      border-top: 1px solid #cddfe8;
+      padding-top: 1rem;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: none;
+      height: 1px;
+      background: #cddfe8;
+    }
+
+    .price-note {
+      background: #ffffffc9;
+      border-radius: 20px;
+      padding: 1rem;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: #5c6f87;
+    }
+
+    small {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>⚙️ Dad's Garage – Instant Car Valuation</h1>
+    <div class="badge">✨ Sell ✔️ | Scrap ✔️ | Fair Price Promise ✨</div>
+    <p>Fill out the form below about your car and contact details. Our team will review and <strong>call you back</strong> with the best price — cash paid same day!</p>
+  </div>
+
+  <div class="grid-2">
+    <!-- Main form section -->
+    <div class="form-card">
+      <h2>🚗 Tell us about your car</h2>
+      <form id="carInquiryForm">
+        <!-- customer info -->
+        <div class="form-group">
+          <label>Full name <span class="required">*</span></label>
+          <input type="text" id="fullName" placeholder="e.g., John Carter" required>
+        </div>
+        <div class="form-group">
+          <label>Phone number <span class="required">*</span></label>
+          <input type="tel" id="phone" placeholder="(555) 123-4567" required>
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" id="email" placeholder="best way to follow-up (optional)">
+        </div>
+
+        <!-- car details -->
+        <div class="form-group">
+          <label>Car make & model <span class="required">*</span></label>
+          <input type="text" id="carModel" placeholder="e.g., Honda Civic, Ford F-150" required>
+        </div>
+        <div class="form-group">
+          <label>Year <span class="required">*</span></label>
+          <input type="number" id="year" placeholder="e.g., 2015" min="1950" max="2026" required>
+        </div>
+        <div class="form-group">
+          <label>Mileage (approx km / miles)</label>
+          <input type="text" id="mileage" placeholder="e.g., 125,000 km">
+        </div>
+
+        <!-- intention: Sell or Scrap -->
+        <div class="form-group">
+          <label>What do you want to do? <span class="required">*</span></label>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="intent" value="Sell my car" required> 💰 Sell my car
+            </label>
+            <label>
+              <input type="radio" name="intent" value="Scrap my car"> ♻️ Scrap my car
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Car condition / extra notes (damages, mechanical issues, etc.)</label>
+          <textarea id="notes" placeholder="e.g., engine works fine but AC broken, or non-runner for scrap, dents, rust..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Preferred contact method</label>
+          <select id="contactMethod">
+            <option value="Phone call (recommended)">📞 Phone call (recommended)</option>
+            <option value="Text message">💬 Text message</option>
+            <option value="Email">📧 Email</option>
+          </select>
+        </div>
+
+        <button type="submit" id="submitBtn">📞 Request My Price → We’ll Call You</button>
+        <div id="formFeedback"></div>
+        <p style="font-size: 0.75rem; margin-top: 1rem; text-align: center; color: #5f7d9a;">⭐ No spam, no hidden fees. We reply within 24 hours.</p>
+      </form>
+    </div>
+
+    <!-- right info panel: how it works & garage details -->
+    <div class="info-card">
+      <h2>📋 How it works</h2>
+      <ul>
+        <li><span>1️⃣</span> Fill car & contact details</li>
+        <li><span>2️⃣</span> Our garage reviews your info</li>
+        <li><span>3️⃣</span> We call you with exact price offer</li>
+        <li><span>4️⃣</span> Accept offer → cash on the spot or free tow for scrap</li>
+      </ul>
+      <hr>
+      <h3 style="font-size: 1.2rem; margin-top: 0.5rem;">🏆 Why Dad's Garage?</h3>
+      <ul style="margin-top: 0.5rem;">
+        <li><span>✔️</span> 25+ years experience</li>
+        <li><span>✔️</span> Fair & transparent valuation</li>
+        <li><span>✔️</span> Free vehicle inspection & quote</li>
+        <li><span>✔️</span> Eco-friendly scrap disposal</li>
+      </ul>
+      <div class="price-note">
+        <strong>📞 Need immediate help?</strong><br>
+        Call us directly: (555) 678-GARAGE<br>
+        <small>Open Mon-Sat 8am - 6pm</small>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <small>© 2025 Dad's Garage – Honest car buying & scrapping. Your information is safe and only used to contact you with a price.</small>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    const form = document.getElementById('carInquiryForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+
+    // Helper: show message (success or error)
+    function showMessage(message, isError = false) {
+      feedbackDiv.innerHTML = `<div class="${isError ? 'error-msg' : 'success-msg'}">${message}</div>`;
+      // auto-scroll into view for small screens
+      feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      // clear success message after 8 seconds, but keep error a bit longer 
+      if (!isError) {
+        setTimeout(() => {
+          if (feedbackDiv.innerHTML.includes(message)) {
+            feedbackDiv.innerHTML = '';
+          }
+        }, 8000);
+      } else {
+        setTimeout(() => {
+          if (feedbackDiv.innerHTML.includes(message) && feedbackDiv.innerHTML.includes('error')) {
+            // optional: keep until next submit but not necessary
+          }
+        }, 10000);
+      }
+    }
+
+    // reset previous feedback on new attempt
+    function clearFeedback() {
+      if (feedbackDiv) feedbackDiv.innerHTML = '';
+    }
+
+    // Basic form validation and data extraction
+    function validateAndCollect() {
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const carModel = document.getElementById('carModel').value.trim();
+      const yearInput = document.getElementById('year').value.trim();
+      const intentRadios = document.querySelectorAll('input[name="intent"]');
+      let intentValue = null;
+      for (let radio of intentRadios) {
+        if (radio.checked) {
+          intentValue = radio.value;
+          break;
+        }
+      }
+
+      // error collection
+      const errors = [];
+      if (!fullName) errors.push('• Full name is required');
+      if (!phone) errors.push('• Phone number is required');
+      if (!carModel) errors.push('• Car make & model is required');
+      if (!yearInput) errors.push('• Year of manufacture is required');
+      if (yearInput) {
+        const yearNum = parseInt(yearInput, 10);
+        if (isNaN(yearNum) || yearNum < 1900 || yearNum > new Date().getFullYear() + 2) {
+          errors.push('• Please enter a valid year (1900 - current year)');
+        }
+      }
+      if (!intentValue) errors.push('• Please select either "Sell my car" or "Scrap my car"');
+
+      if (errors.length > 0) {
+        showMessage(`⚠️ Please fix the following:\n${errors.join('\n')}`, true);
+        return null;
+      }
+
+      // optional fields with defaults
+      const email = document.getElementById('email').value.trim();
+      const mileage = document.getElementById('mileage').value.trim() || 'Not provided';
+      const notes = document.getElementById('notes').value.trim() || 'No extra details';
+      const contactMethod = document.getElementById('contactMethod').value;
+
+      // Additional phone validation simple
+      if (phone.length < 5) {
+        showMessage('❌ Phone number seems too short. Please enter a valid number.', true);
+        return null;
+      }
+
+      return {
+        fullName,
+        phone,
+        email: email || 'Not provided',
+        carModel,
+        year: yearInput,
+        mileage,
+        intent: intentValue,
+        notes,
+        contactMethod,
+        submittedAt: new Date().toLocaleString()
+      };
+    }
+
+    // function that simulates "send to garage" – in real case you would integrate a backend / email webhook.
+    // But for fully functional demo, we store leads in localStorage (garage can view them) AND we create a downloadable CSV
+    // Also we can simulate a "call them" notification. The garage (dad) can open console or a "leads panel".
+    // Actually we will store leads in a persistent array and show a small admin section? 
+    // Better: store submissions in localStorage and add a hidden button for garage to export. The requirement says: "all we have to do is call them and tell them the price" – so it's enough that we store info.
+    // I'll implement a local storage "garageLeads" that keeps all submissions, plus an optional quick admin modal/export.
+    // Also after submit we display a SUCCESS message with summary, and also simulate that garage receives notification (console + alert).
+    
+    // Initialize leads array from localStorage
+    let garageLeads = [];
+    try {
+      const stored = localStorage.getItem('dad_garage_leads');
+      if (stored) {
+        garageLeads = JSON.parse(stored);
+      } else {
+        garageLeads = [];
+      }
+    } catch(e) { garageLeads = []; }
+
+    function saveLeadsToLocal() {
+      localStorage.setItem('dad_garage_leads', JSON.stringify(garageLeads));
+    }
+
+    // function to add a new lead and optionally notify
+    function addLead(leadData) {
+      const newLead = {
+        id: Date.now() + '-' + Math.random().toString(36).substr(2, 6),
+        ...leadData,
+        status: 'pending'
+      };
+      garageLeads.unshift(newLead); // newest first
+      saveLeadsToLocal();
+      return newLead;
+    }
+
+    // Send "lead" to garage (console and local) and show call-to-action
+    function processSubmission(formData) {
+      const leadRecord = addLead(formData);
+
+      // show success message with details for the customer
+      const intentText = formData.intent === 'Sell my car' ? 'sell your car' : 'scrap your car';
+      const successMsg = `✅ Thank you ${formData.fullName}! We received your ${intentText} request.\n\n` +
+                         `📄 Details: ${formData.carModel} (${formData.year})\n` +
+                         `📞 We will call you at ${formData.phone} within 24 hours (${formData.contactMethod}).\n` +
+                         `🚗 Garage team will give you the best price!`;
+      showMessage(successMsg, false);
+
+      // Also create a simulated "garage notification" in console and optionally play a tiny beep? Not needed.
+      console.log('🔧 NEW CAR INQUIRY FOR DAD\'S GARAGE 🔧');
+      console.log('Customer:', formData.fullName, '| Phone:', formData.phone);
+      console.log('Car:', formData.carModel, formData.year, '| Intent:', formData.intent);
+      console.log('Notes:', formData.notes);
+      console.log('Lead stored in localStorage with ID:', leadRecord.id);
+      console.log('Total pending leads:', garageLeads.length);
+
+      // reset form fields after success but preserve if we want? 
+      // We'll clear only if user wants? Actually better reset the form after success?
+      // But don't clear if user wants submit another? Provide a reset? but we give success, and keep fields editable, but reset clears? UX: we could optionally reset form but it may frustrate. 
+      // But after successfully submission we clear only the feedback area and leave fields as is? Usually we let them fill again but user might want to submit new request. I'll leave form as is but disable button for 2 seconds to avoid double submission? 
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '✓ Request Sent! We’ll call you soon';
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '📞 Request My Price → We’ll Call You';
+      }, 3000);
+
+      // also we can optionally clear the form? Not mandatory but we can only clear radio if needed? 
+      // but we leave for next potential lead, but without clearing all fields, user might submit duplicate. I'll not clear major fields to allow multiple cars but user can manually clear. But we can add resetting only some? Actually for UX we don't reset, but we set a gentle note that new submission will create another lead. 
+    }
+
+    // Garage admin export function: provide a small control panel? We can embed a hidden button that garage owner can double-click to export leads as CSV.
+    // Since Dad is the garage owner, we need an easy way for him to see all submissions without coding. Add a tiny floating "Garage Export" button only visible when we press a secret combo or add a footer link? 
+    // But not to confuse customers, we add a discreet "📋 Garage Export" at the bottom of the page, only visible to the owner (no password required but okay for garage scenario). I'll add a small section with an export button that shows stored leads.
+    // Also show current leads count. This ensures that the garage can see all collected inquiries and call back.
+    function renderAdminExportPanel() {
+      const panelContainer = document.createElement('div');
+      panelContainer.style.marginTop = '1.5rem';
+      panelContainer.style.padding = '0.8rem 1rem';
+      panelContainer.style.backgroundColor = '#fef7e0';
+      panelContainer.style.borderRadius = '24px';
+      panelContainer.style.fontSize = '0.8rem';
+      panelContainer.style.border = '1px solid #f1dbb2';
+      panelContainer.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div><strong>📋 Garage Dashboard</strong> — <span id="leadCountBadge">0</span> pending inquiries</div>
+          <div>
+            <button id="exportLeadsBtn" style="background:#2c5e2d; width:auto; padding: 0.4rem 1rem; font-size:0.75rem; margin:0;">⬇️ Export CSV</button>
+            <button id="clearLeadsBtn" style="background:#a55b4c; width:auto; padding: 0.4rem 1rem; font-size:0.75rem; margin-left:0.5rem;">🗑️ Clear All</button>
+          </div>
+        </div>
+        <div id="leadPreviewList" style="max-height:150px; overflow-y:auto; margin-top:8px; font-size:0.75rem; background:#fff9ef; border-radius:18px; padding:0.5rem;"></div>
+      `;
+      const footerParent = document.querySelector('footer');
+      if (footerParent) {
+        footerParent.insertAdjacentElement('beforebegin', panelContainer);
+      } else {
+        document.querySelector('.container')?.appendChild(panelContainer);
+      }
+
+      function updateLeadPreview() {
+        const badgeSpan = document.getElementById('leadCountBadge');
+        const previewDiv = document.getElementById('leadPreviewList');
+        if (!badgeSpan || !previewDiv) return;
+        const total = garageLeads.length;
+        badgeSpan.innerText = total;
+        if (total === 0) {
+          previewDiv.innerHTML = '<em>No inquiries yet. Wait for customers to submit.</em>';
+          return;
+        }
+        let html = '<ul style="margin:0; padding-left:1rem;">';
+        garageLeads.slice(0, 5).forEach(lead => {
+          html += `<li><strong>${lead.fullName}</strong> (${lead.phone}) — ${lead.carModel} (${lead.year}) — ${lead.intent} — <em>${lead.submittedAt}</em></li>`;
+        });
+        if (total > 5) html += `<li>+ ${total-5} more leads. Export to see all.</li>`;
+        html += '</ul>';
+        previewDiv.innerHTML = html;
+      }
+
+      function exportToCSV() {
+        if (garageLeads.length === 0) {
+          alert('No leads to export yet.');
+          return;
+        }
+        const headers = ['ID', 'Full Name', 'Phone', 'Email', 'Car Model', 'Year', 'Mileage', 'Intent', 'Notes', 'Contact Method', 'Submission Date'];
+        const rows = garageLeads.map(lead => [
+          lead.id,
+          lead.fullName,
+          lead.phone,
+          lead.email,
+          lead.carModel,
+          lead.year,
+          lead.mileage,
+          lead.intent,
+          lead.notes,
+          lead.contactMethod,
+          lead.submittedAt
+        ]);
+        const csvContent = [headers, ...rows].map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.setAttribute('download', `dad_garage_leads_${new Date().toISOString().slice(0,19)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      function clearAllLeads() {
+        if (confirm('⚠️ Are you sure you want to DELETE all leads? This action cannot be undone. The garage will lose contact info.')) {
+          garageLeads = [];
+          saveLeadsToLocal();
+          updateLeadPreview();
+          alert('All leads have been cleared.');
+        }
+      }
+
+      document.getElementById('exportLeadsBtn')?.addEventListener('click', exportToCSV);
+      document.getElementById('clearLeadsBtn')?.addEventListener('click', clearAllLeads);
+      updateLeadPreview();
+      // refresh preview when needed: we can call global update
+      window.refreshGaragePanel = updateLeadPreview;
+    }
+
+    // Form submit handler
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      clearFeedback();
+      const collected = validateAndCollect();
+      if (collected) {
+        processSubmission(collected);
+        // refresh lead panel display if exists
+        if (window.refreshGaragePanel) window.refreshGaragePanel();
+        // Also we can re-render panel count
+        const badgeSpan = document.getElementById('leadCountBadge');
+        if (badgeSpan) badgeSpan.innerText = garageLeads.length;
+        // update preview list
+        const previewDiv = document.getElementById('leadPreviewList');
+        if (previewDiv && window.refreshGaragePanel) window.refreshGaragePanel();
+      }
+    });
+
+    // after page loads, add export panel and also show existing leads
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAdminExportPanel();
+      if (window.refreshGaragePanel) window.refreshGaragePanel();
+    });
+  })();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
